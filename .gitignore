@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# energyoptimizer: personal configuration and data, never commit
+config.toml
+data/
+.data/
+.cache/
+*.db
+.idea/
+.DS_Store

@@ -1,0 +1,56 @@
+# energyoptimizer example configuration. Copy to config.toml (git-ignored) and adjust to your own
+# location, panels, inverters and tariff. See plan.md for how the values were derived.
+
+timezone = "Europe/Amsterdam"
+
+[location]
+# Example: De Bilt (centre of the Netherlands). Use your own coordinates, a few km precision is enough.
+latitude = 52.10
+longitude = 5.18
+
+# Example installation: 18 panels in two arrays, both on a south facing roof (azimuth 180, compass degrees).
+# The tilt was fitted on a year of real import/export data (see plan.md); a typical Dutch roof is 35-45.
+[[arrays]]
+name = "suntech_stp255"
+# 5 duo (double) panels, counted as single panels in the documentation: 10 x 255 Wp
+panels = 10
+panel_wp = 255
+tilt = 50
+azimuth = 180
+# Inverter: Omniksol 1.0 TL (nameplate about 1 kW AC, to verify). Not used as a clipping limit: a year of
+# usage data shows export peaks of 3.0-3.9 kW, above what 1.0 + 1.6 kW AC allows (see plan.md).
+
+[[arrays]]
+name = "yingli_yl230p_29b"
+panels = 8
+panel_wp = 230
+tilt = 50
+azimuth = 180
+# Inverter: SMA SB 1600TL-10, Pmax 1600 W (SMA manual). Not used as a clipping limit, see array above.
+
+[solar]
+# Flat system loss (inverter, wiring, soiling); AC clipping is applied separately per array.
+system_loss = 0.14
+# Weather models for the uncertainty band (Open-Meteo names). The plan optimizes on the per-slot
+# median, low/high are the lowest/highest model. A model without data for a slot is skipped.
+# Empty list = single model (Open-Meteo best_match, which is KNMI HARMONIE for the Netherlands).
+models = ["knmi_harmonie_arome_europe", "icon_eu", "ecmwf_ifs025", "icon_d2", "gfs_seamless"]
+
+[tariff]
+# EUR per kWh excl. VAT. Verified against the Frank Energie API (2026): sourcing markup 0.015, energy
+# tax 0.0916 per kWh. The API supplies both per hour and takes precedence; the values here are only used
+# when the fallback source (Energy-Charts, wholesale price only) is needed. The 2027 energy tax rate is
+# not published yet: update energy_tax on 1 January 2027.
+sourcing_markup = 0.015
+energy_tax = 0.0916
+# Feed-in value = market price - feed_in_fee. Frank pays market price PLUS 0.015 (usage files, 2026), so the
+# fee is negative. Whether this continues after 2027 is unknown.
+feed_in_fee = -0.015
+vat = 0.21
+
+[planning]
+horizon_hours = 24
+start_granularity_minutes = 60   # dishwasher start delay works in whole hours
+# Constant household load (W) that uses solar first. Measure it: `energyoptimizer usage` prints the median
+# import in the dark hours per month from your own Frank usage files. 100 W is a typical starting point.
+base_load_w = 100

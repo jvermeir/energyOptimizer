@@ -1,0 +1,11 @@
+# Miele W 3241, generic low-temperature programme (30/40 C). PLACEHOLDER profile, details unimportant.
+# Energy: Miele W 3240 manual, 40 C cotton full load about 0.65 kWh. Heating in the first 30 minutes.
+name = "washing_machine_low_temp"
+interval_minutes = 15
+start_granularity_minutes = 60
+source = "estimate from sibling model Miele W 3240; replace by a measurement"
+# Daytime only: the whole run must fit in this window (local time).
+window_start = "08:00"
+window_end = "18:00"
+# 8 intervals of 15 minutes = 2 h; sum 2600 W x 0.25 h = 0.65 kWh
+power_w = [1050, 950, 100, 100, 100, 100, 100, 100]

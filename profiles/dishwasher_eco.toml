@@ -1,0 +1,9 @@
+# Siemens SX636X10IE/51, Eco 50 programme. PLACEHOLDER profile until measured.
+# Energy and duration: sibling model SX636X08IE EU datasheet (0.92 kWh, 210 min); the SX636X10IE
+# datasheet was not found. Shape (given): heaviest draw in the first and last 30 minutes.
+name = "dishwasher_eco"
+interval_minutes = 15
+start_granularity_minutes = 60   # start delay works in whole hours
+source = "estimate from sibling model SX636X08IE; replace by a measurement"
+# 14 intervals of 15 minutes = 3.5 h; sum 3680 W x 0.25 h = 0.92 kWh
+power_w = [1100, 900, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 480, 400]
